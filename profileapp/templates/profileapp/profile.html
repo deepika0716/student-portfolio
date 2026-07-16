@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ student.name }} | Portfolio</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+            scroll-behavior:smooth;
+        }
+
+        body{
+
+            background:#2f343d;
+            color:white;
+
+        }
+
+        section{
+
+            padding:90px 0;
+
+        }
+
+        .navbar{
+
+            background:#222831;
+
+        }
+
+        .navbar-brand{
+
+            color:white;
+            font-weight:700;
+            font-size:24px;
+
+        }
+
+        .nav-link{
+
+            color:white !important;
+            margin-left:20px;
+            transition:.3s;
+
+        }
+
+        .nav-link:hover{
+
+            color:#00ADB5 !important;
+
+        }
+
+        .hero{
+
+            min-height:100vh;
+
+            display:flex;
+
+            align-items:center;
+
+        }
+
+        .hero h1{
+
+            font-size:58px;
+            font-weight:700;
+
+        }
+
+        .hero span{
+
+            color:#00ADB5;
+
+        }
+
+        .hero p{
+
+            color:#d6d6d6;
+            margin-top:20px;
+
+        }
+
+        .profile-img{
+
+            width:340px;
+            height:340px;
+
+            object-fit:cover;
+
+            border-radius:50%;
+
+            border:8px solid #00ADB5;
+
+            box-shadow:0 15px 40px rgba(0,0,0,.35);
+
+        }
+
+        .section-title{
+
+            color:#00ADB5;
+
+            font-weight:700;
+
+            margin-bottom:30px;
+
+        }
+
+        .card-custom{
+
+            background:#393E46;
+
+            border:none;
+
+            border-radius:18px;
+
+            color:white;
+
+            padding:30px;
+
+        }
+
+        .skill{
+
+            display:inline-block;
+
+            background:#00ADB5;
+
+            color:white;
+
+            padding:8px 18px;
+
+            border-radius:30px;
+
+            margin:6px;
+
+        }
+
+        .btn-custom{
+
+            background:#00ADB5;
+
+            color:white;
+
+            padding:12px 30px;
+
+            border:none;
+
+            border-radius:10px;
+
+            transition:.3s;
+
+        }
+
+        .btn-custom:hover{
+
+            background:#008C94;
+
+            transform:translateY(-3px);
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">
+
+Portfolio
+
+</a>
+
+<button
+class="navbar-toggler bg-light"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbarNav">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse justify-content-end"
+id="navbarNav">
+
+<ul class="navbar-nav">
+
+<li class="nav-item">
+
+<a class="nav-link" href="#home">
+
+Home
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#about">
+
+About
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#skills">
+
+Skills
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#education">
+
+Education
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#contact">
+
+Contact
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+<section id="home" class="hero">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h4>Hello, I'm</h4>
+
+<h1>
+
+<span>{{ student.name }}</span>
+
+</h1>
+
+<h3 class="mb-3">
+
+{{ student.department }}
+
+</h3>
+
+<p>
+
+{{ student.about }}
+
+</p>
+
+<div class="mt-4">
+
+<a
+href="{{ student.resume.url }}"
+download
+class="btn btn-custom me-3">
+
+<i class="bi bi-download"></i>
+
+Download Resume
+
+</a>
+
+<a
+href="{{ student.linkedin }}"
+target="_blank"
+class="btn btn-outline-light">
+
+<i class="bi bi-linkedin"></i>
+
+LinkedIn
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img
+src="{{ student.photo.url }}"
+class="profile-img"
+alt="Profile">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section id="about">
+
+<div class="container">
+
+<h2 class="section-title text-center">
+
+About Me
+
+</h2>
+
+<div class="card-custom">
+
+<div class="row">
+
+<div class="col-lg-7">
+
+<h3 class="mb-3">
+
+{{ student.name }}
+
+</h3>
+
+<p>
+
+{{ student.about }}
+
+</p>
+
+</div>
+
+<div class="col-lg-5">
+
+<table class="table table-borderless text-white">
+
+<tr>
+
+<th>Email</th>
+
+<td>{{ student.email }}</td>
+
+</tr>
+
+<tr>
+
+<th>Phone</th>
+
+<td>{{ student.phone }}</td>
+
+</tr>
+
+<tr>
+
+<th>College</th>
+
+<td>{{ student.college }}</td>
+
+</tr>
+
+<tr>
+
+<th>Department</th>
+
+<td>{{ student.department }}</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section id="skills">
+
+<div class="container">
+
+<h2 class="section-title text-center">
+
+My Skills
+
+</h2>
+
+<div class="card-custom text-center">
+<span class="skill">
+
+    {{ student.skills }}
+
+</span>
+
+</div>
+
+</div>
+
+</section>
+<!-- Projects -->
+
+<section id="projects" class="container py-5">
+
+    <h2 class="text-center mb-5">Projects</h2>
+
+    <div class="row g-4">
+
+        <!-- Project 1 -->
+        <div class="col-md-4">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body">
+
+                    <h4>{{ student.project_title }}</h4>
+
+                    <p>{{ student.project_description }}</p>
+
+                    <a href="{{ student.project_link }}"
+                       target="_blank"
+                       class="btn btn-info">
+
+                        View Project
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Project 2 -->
+        {% if student.project2_title %}
+
+        <div class="col-md-4">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body">
+
+                    <h4>{{ student.project2_title }}</h4>
+
+                    <p>{{ student.project2_description }}</p>
+
+                    <a href="{{ student.project2_link }}"
+                       target="_blank"
+                       class="btn btn-info">
+
+                        View Project
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Project 3 -->
+        {% if student.project3_title %}
+
+        <div class="col-md-4">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body">
+
+                    <h4>{{ student.project3_title }}</h4>
+
+                    <p>{{ student.project3_description }}</p>
+
+                    <a href="{{ student.project3_link }}"
+                       target="_blank"
+                       class="btn btn-info">
+
+                        View Project
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+<section id="education">
+
+<div class="container">
+
+<h2 class="section-title text-center">
+
+Education
+
+</h2>
+
+<div class="card-custom">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h4>🎓 College</h4>
+
+<p>{{ student.college }}</p>
+
+</div>
+
+<div class="col-md-6">
+
+<h4>📚 Department</h4>
+
+<p>{{ student.department }}</p>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-6">
+<h4>💼 Career Goal</h4>
+
+<p>{{ student.career_goal }}</p>
+
+<h4 class="mt-4">📍 Location</h4>
+
+<p>{{ student.location }}</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section id="contact">
+
+<div class="container">
+
+<h2 class="section-title text-center">
+
+Contact Me
+
+</h2>
+
+<div class="card-custom">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h5><i class="bi bi-envelope-fill"></i> Email</h5>
+
+<p>{{ student.email }}</p>
+
+<h5 class="mt-4"><i class="bi bi-telephone-fill"></i> Phone</h5>
+
+<p>{{ student.phone }}</p>
+
+<h5 class="mt-4"><i class="bi bi-building"></i> College</h5>
+
+<p>{{ student.college }}</p>
+
+</div>
+
+<div class="col-md-6 text-center">
+
+<a href="{{ student.github }}" target="_blank" class="btn btn-dark btn-custom m-2">
+
+<i class="bi bi-github"></i> GitHub
+
+</a>
+
+<br>
+
+<a href="{{ student.linkedin }}" target="_blank" class="btn btn-primary btn-custom m-2">
+
+<i class="bi bi-linkedin"></i> LinkedIn
+
+</a>
+
+<br>
+
+<a href="{{ student.resume.url }}" download class="btn btn-success btn-custom m-2">
+
+<i class="bi bi-download"></i> Download Resume
+
+</a>
+
+<br>
+
+<a href="https://www.linkedin.com/" target="_blank" class="btn btn-info btn-custom m-2">
+
+<i class="bi bi-upload"></i> Upload to LinkedIn
+
+</a>
+
+<br>
+
+<a href="https://www.naukri.com/" target="_blank" class="btn btn-warning btn-custom m-2">
+
+<i class="bi bi-upload"></i> Upload to Naukri
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="text-center text-white py-4">
+
+<hr>
+
+<p>
+
+© 2026 {{ student.name }} | Dynamic Portfolio Generator using Django
+
+</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
